@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Add Member</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container fade">
+
+<h1>➕ เพิ่มสมาชิก</h1>
+
+<input id="name" placeholder="ชื่อคนในบ้าน">
+
+<button id="addBtn">เพิ่ม</button>
+
+<a href="index.html" class="back">⬅ กลับ</a>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+import { getFirestore,collection,addDoc }
+from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCCYXz3TptJMyitSU7ZXfwiIrRxnptON9s",
+ authDomain:"family-home-f5e78.firebaseapp.com",
+ projectId:"family-home-f5e78",
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+
+const addBtn=document.getElementById("addBtn");
+const name=document.getElementById("name");
+
+addBtn.onclick=async()=>{
+
+ if(name.value=="") return alert("ใส่ชื่อก่อน");
+
+ await addDoc(collection(db,"people"),{
+  name:name.value,
+  status:"อยู่บ้าน",
+  time:new Date().toLocaleString("th-TH")
+ });
+
+ location="index.html";
+};
+
+</script>
+
+</body>
+</html>
